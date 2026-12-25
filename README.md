@@ -1,80 +1,55 @@
-# Media3 Android Sample 🎥 📸 📺
+# Media3 Sample
 
-![Screenshot](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4xS6qkXGiJs4EAhcrM38RaEvqOC2n7qTnv-tBylczHyOXOtUBMKdZoe3eI2HAD61mvUak1yP1QsU7aZaoXwoTjvZhZixQ7qvnEu2MCMYjoI84uMOO8VsUpNCb2v8YJ4FRIGaxTqGdAp4WrDTB6DbINkiRPi4LKLD0-tSSsAtkKkYCCd5ob_LDj6xf/s1600/header-Android%20-%20Media3%20is%20ready%20to%20play.png)
+[![CI](https://github.com/halilozel1903/Media3Sample/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/Media3Sample/actions/workflows/ci.yml)
 
-The code is for an Android app that plays videos using ExoPlayer, a media player library for Android. The app has a single activity, MainActivity, which is responsible for creating and managing the player, as well as handling playback events.
+One player, two formats: this app plays an MP4 file and an HLS stream with Jetpack Media3 and Jetpack Compose.
 
-## Importing Necessary Packages:
+## Screenshots
 
-The code begins by importing the necessary packages, including the core Android packages, the ExoPlayer library, and the data binding library.
+| MP4 | HLS |
+| :---: | :---: |
+| <img src="docs/screenshots/mp4.png" width="220" alt="MP4"> | <img src="docs/screenshots/hls.png" width="220" alt="HLS"> |
 
-## Creating the Data Source Factory:
+## MP4 and HLS
 
-A data source factory is created using the `DefaultHttpDataSource.Factory` class. This factory will be used to create data sources for the player, which are responsible for fetching video data from the internet.
+| | MP4 | HLS |
+| --- | --- | --- |
+| On the server | One file | A playlist and many short pieces |
+| Quality | Always the same | Changes with the connection |
+| Languages and subtitles | Inside the file | Separate, loaded when they are needed |
+| Library | `media3-exoplayer` | also `media3-exoplayer-hls` |
 
-## Initializing the Player:
+The code is the same for both. `ExoPlayer` looks at the address and picks a `ProgressiveMediaSource` or an `HlsMediaSource`:
 
-The `initPlayer()` function initializes the ExoPlayer instance. It first creates a new ExoPlayer object using the ExoPlayer.Builder class. Then, it creates a MediaSource object based on the provided media URL. The media URL can be either a regular MP4 file or an HLS playlist. Finally, it sets the media source on the player, prepares the player, and adds a listener to handle playback events.
-
-## Handling Media Source Creation:
-
-The `getHlsMediaSource()` and `getProgressiveMediaSource()` functions create MediaSource objects for HLS playlists and regular MP4 files, respectively. Both functions use the dataSourceFactory to create data sources for fetching video data.
-
-## Managing Player Playback:
-
-The `releasePlayer()`, `pause()`, and `play()` functions are used to control the playback of the video. The `releasePlayer()` function releases the player resources, the `pause()` function stops playback, and the `play()` function resumes playback.
-
-## Restarting the Player:
-
-The `restartPlayer()` function seeks the player to the beginning of the video and then resumes playback. This function is called when the playback ends.
-
-## Handling Playback Events:
-
-The playerListener object implements the Player.Listener interface and is used to handle playback events. The `onPlaybackStateChanged()` method is called when the playback state changes. It handles the following playback states:
-
-`STATE_ENDED`: Restarts the video playback
-`STATE_READY`: Starts playback and sets the player view
-`STATE_BUFFERING`: Does nothing
-`STATE_IDLE`: Does nothing
-
-## Defining Media URLs:
-
-The `MEDIA_URL` and `MEDIA_URL_HLS` constants define the URLs of the videos to play. The MEDIA_URL is for a regular MP4 file, while the MEDIA_URL_HLS is for an HLS playlist.
-
-## Summary:
-
-The provided code demonstrates how to use ExoPlayer to play videos in an Android app. It covers the creation of the player, handling of media sources, playback controls, and event management
-
-## Screenshots 🖼
-<img src="https://github.com/halilozel1903/Media3Sample/blob/master/screen-one.png" width="250"/> || <img src="https://github.com/halilozel1903/Media3Sample/blob/master/screen-two.png" width="250"/> || <img src="https://github.com/halilozel1903/Media3Sample/blob/master/screen-three.png" width="250"/>
-
-## Donation 
-
-You can support by buying a coffee. ☕️
-
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
-
-## License ℹ️
+```kotlin
+player.setMediaItem(MediaItem.fromUri(url))
+player.prepare()
+player.play()
 ```
-MIT License
 
-Copyright (c) 2023 Halil OZEL
+## What it shows
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- [`Sample`](app/src/main/java/com/halil/ozel/media3sample/Sample.kt) has the two videos
+- [`PlayerScreen`](app/src/main/java/com/halil/ozel/media3sample/PlayerScreen.kt) creates and releases the player with the lifecycle of the screen, switches between the videos and shows the state of the player
+- Quality and speed in the settings of the player
+- Full screen when you turn the phone
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The videos are the trailer of [Sintel](https://durian.blender.org/) and Dark Truths, a cartoon about video made from Big Buck Bunny, hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project. Both use open movies of the Blender Foundation (CC BY 3.0).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## Run it
+
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
+
+```bash
+git clone https://github.com/halilozel1903/Media3Sample.git
+cd Media3Sample
+./gradlew installDebug
 ```
+
+## Support
+
+If this project helped you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
