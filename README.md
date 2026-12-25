@@ -6,7 +6,9 @@ One player, two formats: this app plays an MP4 file and an HLS stream with Jetpa
 
 ## Screenshots
 
-<!-- shots -->
+| MP4 | HLS |
+| :---: | :---: |
+| <img src="docs/screenshots/mp4.png" width="220" alt="MP4"> | <img src="docs/screenshots/hls.png" width="220" alt="HLS"> |
 
 ## MP4 and HLS
 
