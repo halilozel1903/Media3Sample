@@ -149,6 +149,7 @@ private fun Video(player: Player?, modifier: Modifier) {
     AndroidView(
         factory = {
             PlayerView(it).apply {
+                setShowSubtitleButton(true)
                 setShowNextButton(false)
                 setShowPreviousButton(false)
                 setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)

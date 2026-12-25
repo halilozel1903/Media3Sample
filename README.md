@@ -31,10 +31,10 @@ player.play()
 
 - [`Sample`](app/src/main/java/com/halil/ozel/media3sample/Sample.kt) has the two videos
 - [`PlayerScreen`](app/src/main/java/com/halil/ozel/media3sample/PlayerScreen.kt) creates and releases the player with the lifecycle of the screen, switches between the videos and shows the state of the player
-- Quality and speed in the settings of the player
+- Subtitles, quality and speed in the settings of the player
 - Full screen when you turn the phone
 
-The videos are the trailer of [Sintel](https://durian.blender.org/) and Dark Truths, a cartoon about video made from Big Buck Bunny, hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project. Both use open movies of the Blender Foundation (CC BY 3.0).
+The videos are the trailer of [Sintel](https://durian.blender.org/) and [Tears of Steel](https://mango.blender.org/), hosted by the [Shaka Player](https://github.com/shaka-project/shaka-player) project. Both are open movies of the Blender Foundation (CC BY 3.0).
 
 ## Run it
 

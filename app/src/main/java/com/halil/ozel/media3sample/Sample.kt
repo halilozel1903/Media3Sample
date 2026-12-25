@@ -12,9 +12,9 @@ enum class Sample(val format: String, val title: String, val description: String
     ),
     Hls(
         format = "HLS",
-        title = "Dark Truths",
-        description = "A playlist with the same video in several qualities. " +
+        title = "Tears of Steel",
+        description = "A playlist with the same video in several qualities, with subtitles. " +
             "ExoPlayer plays it with an HlsMediaSource and adapts to the connection.",
-        url = "https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8",
+        url = "https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8",
     ),
 }
